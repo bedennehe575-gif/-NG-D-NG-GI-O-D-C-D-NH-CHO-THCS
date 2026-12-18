@@ -1,0 +1,1 @@
+# -NG-D-NG-GI-O-D-C-D-NH-CHO-THCS
