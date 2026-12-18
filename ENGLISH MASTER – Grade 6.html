@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ENGLISH MASTER – Grade 6</title>
+<meta name="claude:search" content="English Master is a colourful quiz game for Grade 6 students. Players match words with definitions, then answer 20 multiple-choice questions on school vocabulary, the present simple and adverbs of frequency against a countdown timer. It has three levels, sound effects and a leaderboard, in a blue and yellow style like a learning app.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eaf3ff;--card:#fff;--text:#12264a;--muted:#5d6f91;--blue:#1e5fd8;--blue2:#4c8dff;--navy:#123f95;--yellow:#ffc933;--yd:#e0a800;--ok:#1f9d55;--okbg:#e2f7ea;--bad:#d93f3f;--badbg:#fde8e8;--line:#d3e0f7;--shadow:0 10px 30px #1e5fd822;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1730;--card:#16264a;--text:#eef3ff;--muted:#a8b7d8;--blue:#5c9bff;--blue2:#3a74e0;--navy:#2a56b8;--yellow:#ffd24d;--yd:#c99a00;--ok:#4cd488;--okbg:#14382a;--bad:#ff7a7a;--badbg:#42202a;--line:#2d4272;--shadow:0 10px 30px #0006;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1730;--card:#16264a;--text:#eef3ff;--muted:#a8b7d8;--blue:#5c9bff;--blue2:#3a74e0;--navy:#2a56b8;--yellow:#ffd24d;--yd:#c99a00;--ok:#4cd488;--okbg:#14382a;--bad:#ff7a7a;--badbg:#42202a;--line:#2d4272;--shadow:0 10px 30px #0006;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);font-family:"Fredoka","Segoe UI",system-ui,sans-serif;font-size:17px;background:radial-gradient(circle at 8% 6%,#ffc93344 0 110px,transparent 111px),radial-gradient(circle at 96% 28%,#4c8dff33 0 150px,transparent 151px),radial-gradient(circle at 4% 92%,#4c8dff2a 0 130px,transparent 131px),var(--bg);background-attachment:fixed}
+.app{max-width:660px;margin:0 auto;padding:12px 14px 30px}
+.top{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,var(--blue),var(--navy));color:#fff;border-radius:22px;padding:8px 12px 8px 14px;margin-bottom:14px;box-shadow:var(--shadow)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:21px;letter-spacing:.6px}.logo i{font-style:normal;background:var(--yellow);border-radius:12px;width:34px;height:34px;display:grid;place-items:center;font-size:20px;transform:rotate(-8deg)}.logo b{color:var(--yellow)}
+.pill{background:var(--yellow);color:#12264a;border-radius:99px;padding:3px 14px;font-weight:700;box-shadow:0 3px 0 var(--yd)}
+.mute{font-size:17px;background:#ffffff22;border:0;border-radius:50%;width:36px;height:36px;cursor:pointer}
+.card{background:var(--card);border-radius:28px;padding:20px;box-shadow:var(--shadow);border:1px solid var(--line);animation:pop .35s}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
+h1,h2,h3{margin:0}
+.btn{font:inherit;font-weight:700;border:0;border-radius:99px;padding:11px 26px;background:var(--yellow);color:#12264a;box-shadow:0 5px 0 var(--yd);cursor:pointer;font-size:18px;transition:transform .1s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--yd)}
+.btn.blue{background:var(--blue);color:#fff;box-shadow:0 5px 0 var(--navy)}
+.center{text-align:center}.hide{display:none}
+.hero{padding-top:8px}.hero svg{width:100%;max-width:330px;height:auto}
+.hero h1{font-size:34px;color:var(--blue);letter-spacing:.5px;margin-top:-4px}.hero h1 b{color:var(--yd)}
+.sub{margin:4px 0 12px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 16px}
+.chips span{background:var(--bg);border:2px solid var(--line);border-radius:99px;padding:1px 12px;font-size:15px;font-weight:500}
+.nm{font:inherit;font-weight:500;width:100%;max-width:340px;padding:11px 16px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--text);text-align:center;outline:0}.nm:focus{border-color:var(--blue2)}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 16px}
+.lvb{font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;border:0;border-radius:20px;padding:12px 4px;cursor:pointer;box-shadow:0 5px 0 #0003;transition:transform .12s}.lvb:hover{transform:translateY(-4px) rotate(-1deg)}
+.lvb:nth-child(1){background:linear-gradient(160deg,#5fb2ff,#2f84e8)}.lvb:nth-child(2){background:linear-gradient(160deg,#3d7bec,#1e5fd8)}.lvb:nth-child(3){background:linear-gradient(160deg,#2a56b8,#123f95)}
+.lvb span{font-size:30px}.lvb b{font-size:18px}.lvb small{opacity:.85;font-size:13px}
+.step{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tag{background:var(--blue);color:#fff;border-radius:99px;padding:2px 12px;font-size:14px;font-weight:600}
+.cnt{font-weight:700;color:var(--blue)}
+.bar{height:14px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0 12px}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--blue2),var(--yellow));transition:width .35s}
+.tm{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:12px;min-height:22px}.tb{flex:1;height:10px;background:var(--line);border-radius:9px;overflow:hidden}.tb i{display:block;height:100%;width:100%;background:var(--ok);transition:width 1s linear}.tm.low{color:var(--bad)}.tm.low .tb i{background:var(--bad)}
+.scene{width:116px;height:116px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff6c9,var(--yellow));border:5px solid var(--blue);display:grid;place-items:center;font-size:60px;position:relative;box-shadow:0 6px 0 var(--line)}
+.scene::before,.scene::after{content:"✨";position:absolute;font-size:22px}.scene::before{top:-8px;right:-12px}.scene::after{bottom:2px;left:-16px}
+.q{font-size:22px;font-weight:600;margin:14px 0 16px;line-height:1.35;text-align:center}
+.opts{display:grid;gap:10px}
+.opt{font:inherit;font-weight:500;font-size:18px;text-align:left;background:var(--bg);color:var(--text);border:2px solid var(--line);border-radius:18px;padding:10px 14px;cursor:pointer;display:flex;gap:12px;align-items:center;transition:transform .1s,border-color .1s}
+.opt:hover:not(:disabled){transform:translateX(4px);border-color:var(--blue2)}
+.opt .k{background:var(--blue);color:#fff;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;flex:none;font-size:15px;font-weight:700}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.ok .k{background:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}.opt.bad .k{background:var(--bad)}
+.fb{margin-top:14px;border-radius:18px;padding:12px 16px;font-size:16px;line-height:1.5;animation:pop .3s}
+.fb.ok{background:var(--okbg);border:2px solid var(--ok)}.fb.bad{background:var(--badbg);border:2px solid var(--bad)}
+.fb h3{font-size:19px;margin-bottom:4px}.fb p{margin:0}
+.mrow{display:grid;grid-template-columns:.8fr 1.2fr;gap:10px}
+.mrow button{font:inherit;font-weight:500;background:var(--bg);color:var(--text);border:2px solid var(--line);border-radius:16px;padding:8px 10px;cursor:pointer;margin-bottom:8px;width:100%;min-height:52px;text-align:left}
+.mrow [data-r]{font-size:14px;line-height:1.3}
+.mrow button.sel{border-color:var(--blue);background:var(--blue);color:#fff}
+.mrow button.done{background:var(--okbg);border-color:var(--ok);color:var(--text);opacity:.8;cursor:default}
+.shake{animation:sh .35s;border-color:var(--bad)!important}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.score{font-size:70px;font-weight:700;color:var(--blue);line-height:1}.score small{font-size:26px;color:var(--muted)}
+.stars{font-size:36px;letter-spacing:4px;margin:4px 0}
+.rows{text-align:left;margin:14px 0}.rows div{display:flex;justify-content:space-between;border-bottom:2px dashed var(--line);padding:7px 0}
+.tabs{display:flex;gap:6px;justify-content:center;margin:12px 0}.tab{font:inherit;font-weight:600;border:2px solid var(--line);background:var(--bg);color:var(--text);border-radius:99px;padding:3px 14px;cursor:pointer}.tab.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.cf{position:fixed;top:-20px;width:10px;height:14px;border-radius:3px;animation:fall 2.6s linear forwards;z-index:9;pointer-events:none}@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.8}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><div class="logo"><i>🎓</i><span>ENGLISH <b>MASTER</b></span></div><div style="display:flex;gap:8px;align-items:center"><button class="mute" id="mute" onclick="toggleMute()" aria-label="Toggle sound">🔊</button><div class="pill" id="pts">⭐ 0</div></div></div>
+  <div id="screen"></div>
+</div>
+<script>
+const K=(p,e,q,o,x)=>({p,e,q,o,a:0,x});
+const Q=[
+K(0,"📏","A ____ is used to draw straight lines.",["ruler","compass","rubber","bin"],"A <b>ruler</b> draws straight lines. A compass draws circles and a rubber erases."),
+K(0,"✏️","Our teacher gives us ____ every day. We do it at home.",["homework","uniform","break","subject"],"<b>Homework</b> is the work you do at home after class."),
+K(0,"📐","Maths, English and Science are school ____.",["subjects","uniforms","playgrounds","classmates"],"These are <b>subjects</b>. Use the plural because there are several."),
+K(0,"⚽","We play football in the school ____.",["playground","library","canteen","laboratory"],"The <b>playground</b> is the outdoor area where students play."),
+K(0,"📖","We borrow books from the school ____.",["library","gym","canteen","garden"],"You borrow and read books in the <b>library</b>."),
+K(0,"👔","Students wear a ____ to school.",["uniform","calculator","notebook","timetable"],"A <b>uniform</b> is the special clothing students wear at school."),
+K(0,"🧑‍🤝‍🧑","Which word means “a student in your class”?",["classmate","teammate","roommate","playmate"],"<b>Classmate</b> = class + mate. A teammate plays in your team."),
+K(1,"🚲","She ____ to school by bike.",["goes","go","going","is go"],"With he/she/it, add <b>-s/-es</b> to the verb. Go + es = <b>goes</b>."),
+K(1,"📘","They ____ English on Mondays.",["study","studies","studying","is study"],"<b>They</b> is plural, so use the base verb: study."),
+K(1,"🙅","My brother ____ like Maths.",["doesn’t","don’t","isn’t","not"],"With he/she/it, the negative is <b>doesn’t + base verb</b>."),
+K(1,"🏫","____ you like your new school?",["Do","Does","Are","Is"],"Questions with <b>you</b> use <b>Do + you + verb?</b>"),
+K(1,"🌙","Tom ____ his homework in the evening.",["does","do","doing","is do"],"Tom = he, so <b>do</b> becomes <b>does</b>."),
+K(1,"📺","He ____ TV after dinner.",["watches","watch","watchs","watching"],"Verbs ending in <b>-ch, -sh, -s, -x, -o</b> take <b>-es</b>: watch → watches."),
+K(1,"👫","Lan and Mai ____ in the same class.",["are","is","am","do"],"Lan and Mai = they, so the verb <b>to be</b> is <b>are</b>."),
+K(2,"💯","Which adverb means 100% of the time?",["always","never","sometimes","usually"],"<b>Always</b> = 100%. Usually is about 80% and sometimes about 50%."),
+K(2,"🚫","Which adverb means “not at any time” (0%)?",["never","always","often","usually"],"<b>Never</b> = 0%. It already has a negative meaning."),
+K(2,"⏰","I ____ late for school.",["am never","never am","am not never","never be"],"Adverbs of frequency go <b>after the verb to be</b> but <b>before other verbs</b>."),
+K(2,"🏸","Choose the correct sentence.",["She often plays badminton.","She plays often badminton.","She play often badminton.","She often play badminton."],"Put the adverb <b>before the main verb</b>, and add -s for she: often plays."),
+K(2,"📊","Which order goes from 100% to 0%?",["always – usually – sometimes – never","never – sometimes – usually – always","usually – always – never – sometimes","sometimes – always – never – usually"],"From most to least frequent: <b>always, usually, often, sometimes, rarely, never</b>."),
+K(2,"🚌","“How often do you go to school by bus?” – “____.”",["I usually go by bus.","I go usually by bus.","I am usually go by bus.","I usually goes by bus."],"Answer <b>How often</b> with an adverb before the main verb. After <b>I</b>, use the base verb.")];
+const EASY=[
+K(0,"🎒","This is a ____. I put my books in it.",["backpack","teacher","playground","library"],"A <b>backpack</b> is a bag you carry on your back."),
+K(0,"🧑‍🏫","Mr. Hung teaches us English. He is our ____.",["teacher","classmate","uniform","desk"],"A <b>teacher</b> teaches students in class."),
+K(0,"🪑","Students sit at a ____ in the classroom.",["desk","pen","bag","door"],"A <b>desk</b> is the table a student sits at."),
+K(0,"🍱","We eat lunch in the school ____.",["canteen","library","playground","classroom"],"The <b>canteen</b> is where we buy and eat meals at school."),
+K(1,"🙋","I ____ a student.",["am","is","are","be"],"With <b>I</b>, the verb to be is <b>am</b>."),
+K(1,"🏫","My school ____ big.",["is","are","am","do"],"“My school” = it (singular), so use <b>is</b>."),
+K(1,"💙","Mai ____ English.",["likes","like","liking","liked"],"Mai = she, so add <b>-s</b> to the verb: likes."),
+K(1,"⚽","____ he like football?",["Does","Do","Is","Are"],"Questions with he/she/it: <b>Does + subject + base verb?</b>"),
+K(2,"💯","Which adverb means “all the time”?",["always","never","sometimes","rarely"],"<b>Always</b> means all the time (100%)."),
+K(2,"🌤️","Which adverb means “now and then”?",["sometimes","always","never","usually"],"<b>Sometimes</b> means now and then (about 50%).")];
+const HARD=[
+K(0,"🔬","We do experiments in the science ____.",["laboratory","canteen","playground","gym"],"A <b>laboratory</b> (lab) is a room for science experiments."),
+K(0,"🗓️","I check my ____ to see which lessons I have on Tuesday.",["timetable","calculator","uniform","rubber"],"A <b>timetable</b> shows when each lesson takes place."),
+K(0,"✏️","We use a ____ to make a pencil sharp.",["pencil sharpener","pencil case","compass","notebook"],"A <b>pencil sharpener</b> sharpens pencils. A pencil case holds them."),
+K(1,"📚","Nam ____ to the library on Fridays.",["goes","go","is going","does go"],"A regular habit uses the present simple. Nam = he, so <b>goes</b>."),
+K(1,"👨‍👩‍👧","My parents ____ work on Sundays.",["don’t","doesn’t","isn’t","aren’t"],"“My parents” = they, so the negative is <b>don’t + base verb</b>."),
+K(1,"🧩","Choose the correct sentence.",["Does your school have a library?","Do your school have a library?","Does your school has a library?","Is your school have a library?"],"“Your school” = it, so use <b>Does</b>. After Does, the verb stays as <b>have</b>."),
+K(1,"🔎","Choose the correct sentence.",["My friend doesn’t like noisy classrooms.","My friend don’t like noisy classrooms.","My friend doesn’t likes noisy classrooms.","My friend not like noisy classrooms."],"After <b>doesn’t</b>, use the base verb with no -s."),
+K(2,"🕗","Choose the correct sentence.",["He is always on time.","He always is on time.","He is on time always.","He always on time."],"The adverb goes <b>after to be</b>: He is always on time."),
+K(2,"🍳","My mum ____ cooks dinner. She cooks it only twice a month.",["rarely","always","usually","often"],"<b>Rarely</b> means almost never. Twice a month is very little."),
+K(2,"🎮","Choose the correct sentence.",["They never play games in class.","They don’t never play games in class.","They play never games in class.","They never plays games in class."],"<b>Never</b> is already negative, so don’t add don’t. They → play.")];
+const MATCH=[["notebook","a book with empty pages for writing notes","📓"],["calculator","a machine that does maths for you","🧮"],["subject","an area of study, like Maths or Art","📚"],["homework","work a teacher asks you to do at home","📝"],["canteen","a place at school to buy and eat meals","🍱"],["laboratory","a room for science experiments","🔬"],["backpack","a bag you carry on your back","🎒"],["timetable","a list that shows when lessons happen","🗓️"]];
+const PARTS=["Vocabulary: My New School","Present Simple","Adverbs of Frequency"];
+const LV=[{name:"Easy",icon:"🌱",sec:30,msec:90},{name:"Medium",icon:"🌟",sec:20,msec:60},{name:"Hard",icon:"🔥",sec:12,msec:45}];
+const pick=a=>a.map(i=>Q[i]);
+const pool=l=>(l===0?[...EASY,...pick([0,1,2,3,4,5,6,7,8,14])]:l===1?[...Q]:[...HARD,...pick([9,10,11,12,13,15,16,17,18,19])]).sort((a,b)=>a.p-b.p);
+const $=s=>document.querySelector(s);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>+n.toFixed(1);
+let lvl=1,player="Guest",DB=null,muted=false,AC=null,T=null,st;
+try{window.claude&&claude.use&&claude.use("db").then(d=>{DB=d}).catch(()=>{})}catch(e){}
+function sfx(k){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const seq=k===1?[[660,0],[880,.11],[1320,.22]]:k===2?[[523,0],[659,.12],[784,.24],[1047,.36]]:[[220,0],[160,.13]];seq.forEach(([f,t])=>{const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime+t;o.type=k===0?"sawtooth":"triangle";o.frequency.value=f;g.gain.setValueAtTime(.18,n);g.gain.exponentialRampToValueAtTime(.001,n+.2);o.connect(g);g.connect(AC.destination);o.start(n);o.stop(n+.22)})}catch(e){}}
+function toggleMute(){muted=!muted;$("#mute").textContent=muted?"🔇":"🔊"}
+function stopT(){clearInterval(T)}
+const timerHTML=()=>`<div class="tm"><span id="tn">⏱️</span><div class="tb"><i id="ti"></i></div></div>`;
+function startT(s,end){stopT();let r=s;const draw=()=>{const n=$("#tn"),i=$("#ti");if(!n)return;n.textContent="⏱️ "+r+"s";i.style.width=r/s*100+"%";n.parentElement.classList.toggle("low",r<=5)};draw();T=setInterval(()=>{r--;draw();if(r<=0){stopT();end()}},1000)}
+function confetti(){const c=["#ffc933","#1e5fd8","#4c8dff","#fff3b0","#1f9d55"];for(let i=0;i<46;i++){const d=document.createElement("i");d.className="cf";d.style.left=Math.random()*100+"vw";d.style.background=c[i%5];d.style.animationDelay=Math.random()*.8+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),3600)}}
+function fresh(l){const P=pool(l);st={mScore:0,mDone:0,mMissed:new Set(),sel:null,i:0,right:0,perPart:[0,0,0],tot:[0,1,2].map(p=>P.filter(q=>q.p===p).length),qs:P.map(q=>{const c=q.o[q.a];return{...q,o:shuffle(q.o),c}}),answered:false}}
+function pts(){$("#pts").textContent="⭐ "+fmt(st.mScore+st.right*4)}
+const OWL=`<svg viewBox="0 0 330 200" role="img" aria-label="Owl mascot with a graduation cap"><ellipse cx="165" cy="188" rx="120" ry="9" fill="#1e5fd822"/><circle cx="52" cy="60" r="16" fill="#ffc933"/><circle cx="292" cy="96" r="10" fill="#4c8dff"/><text x="248" y="48" font-size="30">📚</text><text x="30" y="140" font-size="28">✏️</text>
+<ellipse cx="165" cy="118" rx="62" ry="68" fill="#1e5fd8"/><ellipse cx="165" cy="136" rx="40" ry="44" fill="#fff3b8"/><path d="M110 120q-24 10-20 44q22-8 30-30zM220 120q24 10 20 44q-22-8-30-30z" fill="#123f95"/>
+<circle cx="142" cy="92" r="21" fill="#fff"/><circle cx="188" cy="92" r="21" fill="#fff"/><circle cx="146" cy="94" r="10" fill="#12264a"/><circle cx="184" cy="94" r="10" fill="#12264a"/><circle cx="149" cy="90" r="3.5" fill="#fff"/><circle cx="187" cy="90" r="3.5" fill="#fff"/>
+<polygon points="165,102 154,118 176,118" fill="#ffc933"/><path d="M146 168l-6 14h22zM184 168l-6 14h22z" fill="#ffc933"/>
+<polygon points="165,28 105,52 165,74 225,52" fill="#12264a"/><rect x="146" y="60" width="38" height="14" fill="#12264a"/><line x1="225" y1="52" x2="232" y2="82" stroke="#ffc933" stroke-width="3"/><circle cx="232" cy="84" r="5" fill="#ffc933"/></svg>`;
+function start(){stopT();fresh(lvl);pts();$("#screen").innerHTML=`<div class="card center hero">${OWL}
+<h1>ENGLISH <b>MASTER</b></h1><p class="sub">Grade 6 · Unit 1: <b>My New School</b></p>
+<div class="chips"><span>🏫 Vocabulary</span><span>📝 Present Simple</span><span>⏱️ Adverbs of Frequency</span></div>
+<input id="nm" class="nm" maxlength="14" placeholder="✏️ Type your name" value="${esc(player==="Guest"?"":player)}">
+<p style="margin:14px 0 0;font-weight:600">Choose a level to start 👇</p>
+<div class="lv">${LV.map((v,i)=>`<button class="lvb" onclick="go(${i})"><span>${v.icon}</span><b>${v.name}</b><small>${v.sec}s per question</small></button>`).join("")}</div>
+<button class="btn blue" onclick="lbView()">🏅 Leaderboard</button>
+<p style="margin:14px 0 0;font-size:14px;color:var(--muted)">Part 1: Match 8 words · Part 2: 20 quiz questions · 100 points</p></div>`}
+function go(i){const n=$("#nm");player=(n&&n.value.trim())||"Guest";lvl=i;fresh(lvl);pts();sfx(1);matchView()}
+function matchView(){
+ const L=shuffle(MATCH.map((m,i)=>i)),R=shuffle(MATCH.map((m,i)=>i));st.sel=null;
+ $("#screen").innerHTML=`<div class="card"><div class="step"><span class="tag">${LV[lvl].icon} ${LV[lvl].name} · Part 1</span><b class="cnt">Match the words</b></div>
+ <div class="bar"><i id="mb" style="width:0"></i></div>${timerHTML()}
+ <p style="margin:0 0 10px;font-weight:500">Tap an English word, then tap its meaning.</p>
+ <div class="mrow"><div>${L.map(i=>`<button data-l="${i}" onclick="pickL(this)">${MATCH[i][2]} ${MATCH[i][0]}</button>`).join("")}</div>
+ <div>${R.map(i=>`<button data-r="${i}" onclick="pickR(this)">${MATCH[i][1]}</button>`).join("")}</div></div>
+ <div id="mfb" class="fb hide"></div>
+ <div class="center" style="margin-top:12px"><button id="mnext" class="btn hide" onclick="quiz()">Start the quiz ➜</button></div></div>`;startT(LV[lvl].msec,matchEnd)}
+function matchEnd(){document.querySelectorAll(".mrow button").forEach(b=>b.disabled=true);$("#mnext").classList.remove("hide");showM("bad","⏰ <b>Time’s up!</b> You matched "+st.mDone+"/8 pairs.")}
+function pickL(b){if(b.classList.contains("done"))return;document.querySelectorAll("[data-l]").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");st.sel=+b.dataset.l}
+function pickR(b){
+ if(b.classList.contains("done")||st.sel===null){if(st.sel===null)showM("bad","👆 Pick an English word first!");return}
+ const r=+b.dataset.r,l=st.sel,lb=document.querySelector(`[data-l="${l}"]`);
+ if(r===l){lb.classList.remove("sel");lb.classList.add("done");b.classList.add("done");
+  st.mScore+=st.mMissed.has(l)?1:2.5;st.mDone++;st.sel=null;pts();sfx(1);$("#mb").style.width=st.mDone/8*100+"%";
+  showM("ok",`✅ <b>Correct!</b> ${MATCH[l][0]} = ${MATCH[l][1]}`);
+  if(st.mDone===8){stopT();$("#mnext").classList.remove("hide");showM("ok","🎉 <b>Great job!</b> You matched all 8 pairs.")}
+ }else{sfx(0);st.mMissed.add(l);b.classList.add("shake");setTimeout(()=>b.classList.remove("shake"),400);showM("bad","❌ <b>Not quite!</b> Try another meaning.")}}
+function showM(c,h){const f=$("#mfb");if(!f)return;f.className="fb "+c;f.innerHTML=h}
+function quiz(){stopT();st.i=0;qView()}
+function qView(){
+ const q=st.qs[st.i],n=st.i+1;st.answered=false;
+ $("#screen").innerHTML=`<div class="card"><div class="step"><span class="tag">${LV[lvl].icon} ${PARTS[q.p]}</span><b class="cnt">Question ${n}/20</b></div>
+ <div class="bar"><i style="width:${(n-1)/20*100}%"></i></div>${timerHTML()}
+ <div class="scene">${q.e}</div><div class="q">${q.q}</div>
+ <div class="opts">${q.o.map((o,i)=>`<button class="opt" onclick="ans(${i})"><span class="k">${"ABCD"[i]}</span>${o}</button>`).join("")}</div>
+ <div id="fb"></div></div>`;startT(LV[lvl].sec,()=>ans(-1))}
+function ans(i){
+ if(st.answered)return;st.answered=true;stopT();
+ const q=st.qs[st.i],ok=q.o[i]===q.c;
+ document.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;if(q.o[j]===q.c)b.classList.add("ok");else if(j===i)b.classList.add("bad")});
+ sfx(ok?1:0);if(ok){st.right++;st.perPart[q.p]++;pts()}
+ const last=st.i===19;
+ $("#fb").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><h3>${ok?"✅ Correct! +4 points":(i<0?"⏰ Time’s up! Answer: ":"❌ Not quite. Answer: ")+q.c}</h3><p>💡 <b>Grammar tip:</b> ${q.x}</p></div>
+ <div class="center" style="margin-top:14px"><button class="btn blue" onclick="${last?"result()":"next()"}">${last?"See my results 🏆":"Next question ➜"}</button></div>`}
+function next(){st.i++;qView()}
+function result(){
+ const total=fmt(st.mScore+st.right*4),stars=total>=90?3:total>=70?2:total>=50?1:0;
+ const msg=total>=90?"Outstanding! You are a true English Master! 🏆":total>=70?"Great work! A little more practice and you’ll be perfect! 🌟":total>=50?"Good effort! Read the grammar tips and try again! 💪":"Keep going! Practice makes perfect. 📘";
+ $("#screen").innerHTML=`<div class="card center"><div style="font-size:56px">${stars>=2?"🎉":"📚"}</div>
+ <h2 style="margin:4px 0">${esc(player)}’s result <small style="color:var(--muted);font-size:16px">(${LV[lvl].icon} ${LV[lvl].name})</small></h2>
+ <div class="score">${total}<small>/100</small></div><div class="stars">${"⭐".repeat(stars)}${"☆".repeat(3-stars)}</div><p style="font-weight:600;margin:4px 0">${msg}</p>
+ <div class="rows"><div><span>🔤 Word matching</span><b>${fmt(st.mScore)}/20</b></div>
+ <div><span>🏫 ${PARTS[0]}</span><b>${st.perPart[0]}/${st.tot[0]}</b></div>
+ <div><span>📝 ${PARTS[1]}</span><b>${st.perPart[1]}/${st.tot[1]}</b></div>
+ <div><span>⏱️ ${PARTS[2]}</span><b>${st.perPart[2]}/${st.tot[2]}</b></div>
+ <div><span>✅ Quiz answers correct</span><b>${st.right}/20</b></div></div>
+ <button class="btn" onclick="start()">🔄 Play again</button> <button class="btn blue" onclick="lbView()">🏅 Leaderboard</button></div>`;
+ saveScore(total);sfx(total>=70?2:1);if(total>=70)confetti()}
+async function saveScore(s){const e={name:player,score:s,level:lvl,ts:Date.now()};try{if(!DB)throw 0;await DB.collection("scores").add(e)}catch(x){try{const a=JSON.parse(localStorage.getItem("em_s")||"[]");a.push(e);localStorage.setItem("em_s",JSON.stringify(a.slice(-200)))}catch(y){}}}
+async function loadScores(){try{if(!DB)throw 0;return(await DB.collection("scores").orderBy("score","desc").limit(200).get()).docs.map(d=>d.data())}catch(x){try{return JSON.parse(localStorage.getItem("em_s")||"[]")}catch(y){return[]}}}
+async function lbView(l=lvl){stopT();
+ $("#screen").innerHTML=`<div class="card center"><h2>🏅 Leaderboard</h2><div class="tabs">${LV.map((v,i)=>`<button class="tab ${i===l?"on":""}" onclick="lbView(${i})">${v.icon} ${v.name}</button>`).join("")}</div><div id="lbl">Loading…</div><p style="font-size:14px;color:var(--muted)">Top 10 scores for this level.</p><button class="btn" onclick="start()">⬅ Home</button></div>`;
+ const a=(await loadScores()).filter(e=>e.level===l).sort((x,y)=>y.score-x.score||x.ts-y.ts).slice(0,10);
+ const el=$("#lbl");if(el)el.innerHTML=a.length?`<div class="rows">${a.map((e,i)=>`<div><span>${["🥇","🥈","🥉"][i]||(i+1)+"."} ${esc(e.name)}</span><b>${Number(e.score)}</b></div>`).join("")}</div>`:"<p>Nobody has played this level yet. Be the first! 🚀</p>"}
+start();
+</script>
+</body>
+</html>
